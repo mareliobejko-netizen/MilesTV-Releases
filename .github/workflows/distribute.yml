@@ -1,0 +1,151 @@
+name: Distribuisci MilesTV
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag firmato da distribuire, già presente in questo repository
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'mareliobejko-netizen/MilesTV-Releases' && (github.event_name == 'push' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      SIGNER: '555cdbed5c8555fb4396b91e1975c1895dab1c918add19ddad667b0bed23504f'
+      VERIFY_KEY: 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEt+i74VBU6Lp51On9f3Duik6mKTDTYCZZ+PIzx4QHFWrRQa8oAQFqgOEzQul0QWy4usIrgFhGeq010y+87jZg1A=='
+    steps:
+      - name: Verifica formato tag
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-beta\.[1-9][0-9]*)?$ ]]
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+      - name: Verifica allegati e identità dell'app
+        working-directory: artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=${TAG#v}
+          apk=MilesTV-$version.apk
+          for item in "$apk" latest.json latest.json.sig SHA256SUMS.txt CHANGELOG.md; do
+            [[ -s "$item" && -f "$item" && ! -L "$item" ]]
+          done
+          [[ $(find . -mindepth 1 | wc -l) == 5 ]]
+          printf '%s' "$VERIFY_KEY" | base64 -d >"$RUNNER_TEMP/verify.der"
+          openssl dgst -sha256 -keyform DER -verify "$RUNNER_TEMP/verify.der" -signature latest.json.sig latest.json
+          sha256sum "$apk" latest.json latest.json.sig CHANGELOG.md | cmp - SHA256SUMS.txt
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          "$tools/apksigner" verify --print-certs "$apk" >"$RUNNER_TEMP/cert"
+          [[ $(grep -c 'certificate SHA-256 digest:' "$RUNNER_TEMP/cert") == 1 ]]
+          grep -Fx "Signer #1 certificate SHA-256 digest: $SIGNER" "$RUNNER_TEMP/cert"
+          "$tools/aapt" dump badging "$apk" >"$RUNNER_TEMP/app"
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,re
+          def check(ok):
+              if not ok: raise SystemExit('Allegati non autorizzati')
+          tag=os.environ['TAG']
+          version=tag[1:]
+          repo=os.environ['GITHUB_REPOSITORY']
+          apk=pathlib.Path('MilesTV-'+version+'.apk')
+          data=json.loads(pathlib.Path('latest.json').read_bytes())
+          app=(pathlib.Path(os.environ['RUNNER_TEMP'])/'app').read_text()
+          code=data['versionCode']
+          check(type(code)==int and code>2 and data['versionName']==version)
+          check(data['appName']=='MilesTV' and data['packageName']=='it.milesnet.milestv' and data['minSdk']==24)
+          check(app.startswith(f"package: name='it.milesnet.milestv' versionCode='{code}' versionName='{version}'"))
+          check("sdkVersion:'24'" in app and "application-debuggable" not in app)
+          check(data['channel']==('beta' if '-beta.' in version else 'stable'))
+          check(data['apkUrl']==f'https://github.com/{repo}/releases/download/{tag}/{apk.name}')
+          check(data['sha256']==hashlib.sha256(apk.read_bytes()).hexdigest() and data['fileSize']==apk.stat().st_size)
+          notes=f'# MilesTV {version}\n\n'+''.join('* '+s+'\n' for s in data['changelog'])
+          check(pathlib.Path('CHANGELOG.md').read_text()==notes)
+          PY
+      - name: Verifica bozza, carica e rileggi gli allegati
+        working-directory: artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,re,subprocess,tempfile
+          def gh(*args):
+              return subprocess.check_output(['gh','api',*args],text=True)
+          def check(ok):
+              if not ok: raise SystemExit('Controllo della release fallito')
+          tag=os.environ['TAG']
+          repo=os.environ['GITHUB_REPOSITORY']
+          base=f'repos/{repo}/releases'
+          data=json.loads(pathlib.Path('latest.json').read_bytes())
+          code=data['versionCode']
+          beta=data['channel']=='beta'
+          previous=[json.loads(s) for s in gh('--paginate',base+'?per_page=100','--jq','.[] | @json').splitlines()]
+          draft=None
+          body=pathlib.Path('CHANGELOG.md').read_text()+f'\nversionCode={code}\n'
+          for release in previous:
+              if release['tag_name']==tag:
+                  check(draft is None and release['draft'] and release['prerelease']==beta and release['body'].strip()==body.strip())
+                  draft=release
+              else:
+                  match=re.search(r'(?m)^versionCode=(\d+)\s*$',release['body'] or '')
+                  check(match and int(match[1])<code)
+          if draft is None:
+              draft=json.loads(gh(base,'-X','POST','-f','tag_name='+tag,'-f','name=MilesTV '+tag[1:],'-f','body='+body,'-F','draft=true','-F','prerelease='+str(beta).lower()))
+          endpoint=base+'/'+str(draft['id'])
+          files={p.name:p for p in pathlib.Path('.').iterdir()}
+          uploaded={a['name'] for a in draft['assets']}
+          check(uploaded<=files.keys())
+          for name in sorted(files.keys()-uploaded):
+              subprocess.run(['gh','release','upload',tag,name,'--repo',repo],check=True)
+          result=json.loads(gh(endpoint))
+          check(result['draft'] and len(result['assets'])==5 and {a['name'] for a in result['assets']}==files.keys())
+          for a in result['assets']:
+              local=files[a['name']]
+              check(a['state']=='uploaded' and a['size']==local.stat().st_size)
+              payload=subprocess.check_output(['gh','api',base+'/assets/'+str(a['id']),'-H','Accept: application/octet-stream'])
+              check(payload==local.read_bytes())
+          with open(os.environ['GITHUB_ENV'],'a') as f:
+              print('RELEASE_ID='+str(int(draft['id'])),file=f)
+          PY
+      - name: Pubblica e convalida il download senza autenticazione
+        working-directory: artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          endpoint="repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID"
+          latest=true
+          if [[ $TAG == *-beta.* ]]; then latest=false; fi
+          gh api "$endpoint" -X PATCH -F draft=false -f make_latest="$latest" --silent
+          check_asset() {
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 45 --max-redirs 7 \
+              -o "$RUNNER_TEMP/asset" "https://github.com/$GITHUB_REPOSITORY/releases/$1/$2" &&
+              cmp "$RUNNER_TEMP/asset" "$2"
+          }
+          check_all() {
+            for asset in latest.json latest.json.sig SHA256SUMS.txt CHANGELOG.md "MilesTV-${TAG#v}.apk"; do
+              check_asset "download/$TAG" "$asset" || return 1
+            done
+            if [[ $latest == true ]]; then
+              check_asset latest/download latest.json && check_asset latest/download latest.json.sig || return 1
+            fi
+          }
+          for i in 1 2 3 4 5 6; do
+            if check_all; then
+              echo "MilesTV $TAG · 5 allegati verificati" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 12
+          done
+          gh api "$endpoint" -X PATCH -F draft=true --silent
+          echo 'Download pubblico non verificato, rilascio ritirato' >&2
+          exit 1
