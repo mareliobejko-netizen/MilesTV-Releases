@@ -1,17 +1,18 @@
 {
   "appName": "MilesTV",
   "packageName": "it.milesnet.milestv",
-  "versionName": "0.3.2",
-  "versionCode": 5,
+  "versionName": "0.3.3",
+  "versionCode": 6,
   "channel": "stable",
-  "apkUrl": "https://github.com/mareliobejko-netizen/MilesTV-Releases/releases/download/v0.3.2/MilesTV-0.3.2.apk",
-  "sha256": "34c5ceeb17d9fa337a9f2aa80686a81346236ab8c210121c94a60fd07746bdb5",
+  "apkUrl": "https://github.com/mareliobejko-netizen/MilesTV-Releases/releases/download/v0.3.3/MilesTV-0.3.3.apk",
+  "sha256": "3c7bc2b14f430487192610b0c9e39365cc64aa26c67611a4f6ad4650dd868454",
   "fileSize": 2859670,
   "minSdk": 24,
   "mandatory": false,
   "releaseDate": "2026-12-26",
   "changelog": [
-    "Corretto il controllo della firma degli aggiornamenti sui dispositivi Android che non restituivano il certificato.",
-    "Messaggi distinti per certificato assente, firma diversa, versione e compatibilità Android."
+    "Se il provider usa un altro server video HTTP, puoi autorizzare quel singolo host dal televisore o dalla dashboard amministratore.",
+    "La riproduzione continua dalla richiesta in attesa, senza riaprire il canale o digitare il nome del server.",
+    "Scegli se autorizzare solo per la visione corrente oppure ricordare il server per la playlist."
   ]
 }

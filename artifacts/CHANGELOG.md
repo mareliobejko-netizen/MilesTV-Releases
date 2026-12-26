@@ -1,4 +1,5 @@
-# MilesTV 0.3.2
+# MilesTV 0.3.3
 
-* Corretto il controllo della firma degli aggiornamenti sui dispositivi Android che non restituivano il certificato.
-* Messaggi distinti per certificato assente, firma diversa, versione e compatibilità Android.
+* Se il provider usa un altro server video HTTP, puoi autorizzare quel singolo host dal televisore o dalla dashboard amministratore.
+* La riproduzione continua dalla richiesta in attesa, senza riaprire il canale o digitare il nome del server.
+* Scegli se autorizzare solo per la visione corrente oppure ricordare il server per la playlist.
