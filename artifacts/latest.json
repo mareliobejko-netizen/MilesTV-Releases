@@ -1,18 +1,18 @@
 {
   "appName": "MilesTV",
   "packageName": "it.milesnet.milestv",
-  "versionName": "0.3.4",
-  "versionCode": 7,
+  "versionName": "0.3.5",
+  "versionCode": 8,
   "channel": "stable",
-  "apkUrl": "https://github.com/mareliobejko-netizen/MilesTV-Releases/releases/download/v0.3.4/MilesTV-0.3.4.apk",
-  "sha256": "c383e2e5902da9114f3d6be74360aed6a736169cc5cccd966c2a5ace5484a437",
-  "fileSize": 18371945,
+  "apkUrl": "https://github.com/mareliobejko-netizen/MilesTV-Releases/releases/download/v0.3.5/MilesTV-0.3.5.apk",
+  "sha256": "354b9f64326e3adf699987a49b5e18ccbd20ba2a3c74401f702af51e907edaa8",
+  "fileSize": 18384316,
   "minSdk": 24,
   "mandatory": false,
   "releaseDate": "2026-12-26",
   "changelog": [
-    "Audio stereo PCM predefinito per i TV Box con decoder audio incompleti.",
-    "Nel menu rapido puoi riattivare il volume di MilesTV, cambiare traccia e provare il decoder Android.",
-    "La dashboard del telefono indica formato, volume e presenza del segnale audio nel lettore."
+    "MilesTV ora si apre in albanese. Puoi scegliere anche italiano e inglese.",
+    "Il consenso HTTP per un server salvato rimane valido al cambio canale e durante gli aggiornamenti della playlist.",
+    "Puoi controllare i server HTTP salvati nelle impostazioni della playlist."
   ]
 }
