@@ -1,6 +1,5 @@
-# MilesTV 0.3.0
+# MilesTV 0.3.1
 
-* Aggiornamenti GitHub con firma verificata e conferma Android
-* Controllo degli aggiornamenti dal telefono per gli amministratori
-* Secondo tentativo in HLS per le dirette Xtream e diagnosi di rete
-* Navigazione TV e gestione delle playlist riviste
+* Su TV la tastiera si apre con OK e lascia scorrere i campi con le frecce.
+* Playlist è nella barra inferiore del telefono e nella dashboard.
+* Il pannello spiega come autorizzare il telefono e mostra l’esito della verifica nel modulo.

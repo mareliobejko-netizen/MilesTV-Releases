@@ -1,19 +1,18 @@
 {
   "appName": "MilesTV",
   "packageName": "it.milesnet.milestv",
-  "versionName": "0.3.0",
-  "versionCode": 3,
+  "versionName": "0.3.1",
+  "versionCode": 4,
   "channel": "stable",
-  "apkUrl": "https://github.com/mareliobejko-netizen/MilesTV-Releases/releases/download/v0.3.0/MilesTV-0.3.0.apk",
-  "sha256": "7edbfaa21cebd48629acdc1f97b054ed78d1bf8f7e5ba1aceac1bc6f8fc290d0",
+  "apkUrl": "https://github.com/mareliobejko-netizen/MilesTV-Releases/releases/download/v0.3.1/MilesTV-0.3.1.apk",
+  "sha256": "f9b19114b3f53fc7ebb3f18db4083b3e1506b08db085dd175db50d7be92a8002",
   "fileSize": 2843286,
   "minSdk": 24,
   "mandatory": false,
-  "releaseDate": "2026-12-25",
+  "releaseDate": "2026-12-26",
   "changelog": [
-    "Aggiornamenti GitHub con firma verificata e conferma Android",
-    "Controllo degli aggiornamenti dal telefono per gli amministratori",
-    "Secondo tentativo in HLS per le dirette Xtream e diagnosi di rete",
-    "Navigazione TV e gestione delle playlist riviste"
+    "Su TV la tastiera si apre con OK e lascia scorrere i campi con le frecce.",
+    "Playlist è nella barra inferiore del telefono e nella dashboard.",
+    "Il pannello spiega come autorizzare il telefono e mostra l’esito della verifica nel modulo."
   ]
 }
