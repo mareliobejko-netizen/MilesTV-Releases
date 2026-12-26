@@ -1,18 +1,18 @@
 {
   "appName": "MilesTV",
   "packageName": "it.milesnet.milestv",
-  "versionName": "0.3.3",
-  "versionCode": 6,
+  "versionName": "0.3.4",
+  "versionCode": 7,
   "channel": "stable",
-  "apkUrl": "https://github.com/mareliobejko-netizen/MilesTV-Releases/releases/download/v0.3.3/MilesTV-0.3.3.apk",
-  "sha256": "3c7bc2b14f430487192610b0c9e39365cc64aa26c67611a4f6ad4650dd868454",
-  "fileSize": 2859670,
+  "apkUrl": "https://github.com/mareliobejko-netizen/MilesTV-Releases/releases/download/v0.3.4/MilesTV-0.3.4.apk",
+  "sha256": "c383e2e5902da9114f3d6be74360aed6a736169cc5cccd966c2a5ace5484a437",
+  "fileSize": 18371945,
   "minSdk": 24,
   "mandatory": false,
   "releaseDate": "2026-12-26",
   "changelog": [
-    "Se il provider usa un altro server video HTTP, puoi autorizzare quel singolo host dal televisore o dalla dashboard amministratore.",
-    "La riproduzione continua dalla richiesta in attesa, senza riaprire il canale o digitare il nome del server.",
-    "Scegli se autorizzare solo per la visione corrente oppure ricordare il server per la playlist."
+    "Audio stereo PCM predefinito per i TV Box con decoder audio incompleti.",
+    "Nel menu rapido puoi riattivare il volume di MilesTV, cambiare traccia e provare il decoder Android.",
+    "La dashboard del telefono indica formato, volume e presenza del segnale audio nel lettore."
   ]
 }
