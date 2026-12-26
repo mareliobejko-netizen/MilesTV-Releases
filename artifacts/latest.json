@@ -1,18 +1,17 @@
 {
   "appName": "MilesTV",
   "packageName": "it.milesnet.milestv",
-  "versionName": "0.3.1",
-  "versionCode": 4,
+  "versionName": "0.3.2",
+  "versionCode": 5,
   "channel": "stable",
-  "apkUrl": "https://github.com/mareliobejko-netizen/MilesTV-Releases/releases/download/v0.3.1/MilesTV-0.3.1.apk",
-  "sha256": "f9b19114b3f53fc7ebb3f18db4083b3e1506b08db085dd175db50d7be92a8002",
-  "fileSize": 2843286,
+  "apkUrl": "https://github.com/mareliobejko-netizen/MilesTV-Releases/releases/download/v0.3.2/MilesTV-0.3.2.apk",
+  "sha256": "34c5ceeb17d9fa337a9f2aa80686a81346236ab8c210121c94a60fd07746bdb5",
+  "fileSize": 2859670,
   "minSdk": 24,
   "mandatory": false,
   "releaseDate": "2026-12-26",
   "changelog": [
-    "Su TV la tastiera si apre con OK e lascia scorrere i campi con le frecce.",
-    "Playlist è nella barra inferiore del telefono e nella dashboard.",
-    "Il pannello spiega come autorizzare il telefono e mostra l’esito della verifica nel modulo."
+    "Corretto il controllo della firma degli aggiornamenti sui dispositivi Android che non restituivano il certificato.",
+    "Messaggi distinti per certificato assente, firma diversa, versione e compatibilità Android."
   ]
 }

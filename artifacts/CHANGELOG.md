@@ -1,5 +1,4 @@
-# MilesTV 0.3.1
+# MilesTV 0.3.2
 
-* Su TV la tastiera si apre con OK e lascia scorrere i campi con le frecce.
-* Playlist è nella barra inferiore del telefono e nella dashboard.
-* Il pannello spiega come autorizzare il telefono e mostra l’esito della verifica nel modulo.
+* Corretto il controllo della firma degli aggiornamenti sui dispositivi Android che non restituivano il certificato.
+* Messaggi distinti per certificato assente, firma diversa, versione e compatibilità Android.
